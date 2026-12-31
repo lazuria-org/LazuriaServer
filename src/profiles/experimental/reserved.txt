@@ -1,0 +1,9 @@
+# One reserved name per line
+Admin
+Administrator
+Server
+Console
+Host
+Moderator
+Staff
+Owner

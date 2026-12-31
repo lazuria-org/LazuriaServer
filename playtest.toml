@@ -1,0 +1,9 @@
+# Build the ZIPs with ./server dist first.
+game = "b1.7.3"
+classpath = ["prebuilt/lazuria-plugin-api-0.1.0.jar"]
+
+[runtime]
+enabled = false
+
+[report]
+reporters = ["default", "json", "junit"]

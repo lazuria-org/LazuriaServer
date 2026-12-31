@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Lazuria-Id: claims
+Lazuria-Plugin: lazuria.tools.claims.Claims
+Implementation-Title: LazuriaClaims
+Implementation-Version: 0.1.0

@@ -1,0 +1,3 @@
+[host]
+allow_vanilla = true
+broadcast = false

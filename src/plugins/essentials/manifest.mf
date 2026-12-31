@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Lazuria-Id: essentials
+Lazuria-Plugin: lazuria.tools.essentials.Essentials
+Implementation-Title: LazuriaEssentials
+Implementation-Version: 0.1.0

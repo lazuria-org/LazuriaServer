@@ -1,0 +1,7 @@
+# Copy to auth/acme.properties after reviewing the subscriber agreement.
+# https://letsencrypt.org/repository/
+address=game.example.org
+email=admin@example.org
+# Forward public TCP 80 to this port.
+http_port=8080
+accept_tos=false

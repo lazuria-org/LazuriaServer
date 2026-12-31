@@ -1,0 +1,7 @@
+[host]
+allow_vanilla = true
+broadcast = false
+player_auth = true
+open_registration = true
+network_from_properties = true
+protect_machine_contents = true

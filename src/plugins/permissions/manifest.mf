@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Lazuria-Id: permissions
+Lazuria-Plugin: lazuria.tools.permissions.Permissions
+Implementation-Title: LazuriaPermissions
+Implementation-Version: 0.1.0
