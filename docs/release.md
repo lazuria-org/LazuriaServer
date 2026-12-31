@@ -11,6 +11,20 @@ from the pinned launcher and the three plugin JARs with the defaults under `src/
 Start in a new folder, connect on loopback, then stop, restart and check the same account.
 Test a missing store in a disposable copy. Never publish a running directory.
 
+## Private presets
+
+Run `./server presets /path/to/LazuriaPacks /path/to/new-private-folder` with Java 21 and
+trusted, clean sources. This optional build reads the three pack definitions and cached sound
+effects under `local/mojang/` offline. No other build needs these inputs. Keep the output outside
+both repositories. It contains MangoPack, SilverPack and the combined preset, each with the
+same public server.jar inside server.zip, native plugins, a separate client.zip, a SHA-256
+manifest of client archives and checksums. Boron is not added separately. Layers follow
+the private definitions. The combined pack keeps its explicit mod preferences.
+
+Check the archives in disposable directories as described in the [pack guide](packs.md).
+Verify server shutdown and restart, client registration and login, resolver output, the
+overlay order and server-only files. Do not attach these files to a public release.
+
 ## Friends trial
 
 Run from LazuriaServer with JDK 21. On Windows replace `./server` with `.\server.cmd`.

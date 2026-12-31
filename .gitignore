@@ -18,6 +18,12 @@
 /saves/
 /plugins/
 /mods/
+/jarmods/
+/jarmods.list
+/exports/
+/mod-sources.tsv
+/client-files/
+/.lazuria-preset
 /backups/
 /build/playtest/
 /local/

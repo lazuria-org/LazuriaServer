@@ -1,5 +1,5 @@
 [host]
-allow_vanilla = true
+allow_vanilla = "auto"
 broadcast = false
 player_auth = true
 open_registration = true

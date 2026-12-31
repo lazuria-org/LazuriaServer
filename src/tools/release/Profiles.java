@@ -98,9 +98,13 @@ public final class Profiles {
     void standalone() throws IOException {
         Path host = server.resolve("server.jar");
         Path classes = Files.createDirectory(work.resolve("profile"));
-        int code = javax.tools.ToolProvider.getSystemJavaCompiler().run(null, null, null, "--release", "8",
+        var args = new ArrayList<>(List.of("--release", "8",
                 "-encoding", "UTF-8", "-proc:none", "-Xlint:all,-options", "-Werror", "-classpath", host.toString(),
-                "-d", classes.toString(), "src/main/java/lazuria/server/FirstStart.java");
+                "-d", classes.toString()));
+        try (var sources = Files.walk(Path.of("src/main/java"))) {
+            sources.filter(f -> f.toString().endsWith(".java")).sorted().map(Path::toString).forEach(args::add);
+        }
+        int code = javax.tools.ToolProvider.getSystemJavaCompiler().run(null, null, null, args.toArray(String[]::new));
         if (code != 0) throw new IOException("Cannot compile the first-start profile");
         var entries = new java.util.TreeMap<String, byte[]>();
         try (var zip = new java.util.zip.ZipFile(host.toFile())) {
@@ -110,8 +114,11 @@ public final class Profiles {
                 }
             }
         }
-        String provider = "lazuria/server/FirstStart.class";
-        entries.put(provider, Files.readAllBytes(classes.resolve(provider)));
+        try (var output = Files.walk(classes)) {
+            for (Path file : output.filter(f -> f.toString().endsWith(".class")).toList()) {
+                entries.put(classes.relativize(file).toString().replace('\\', '/'), Files.readAllBytes(file));
+            }
+        }
         entries.put("META-INF/services/lazuria.tools.installer.HostStarter$Profile",
                 "lazuria.server.FirstStart\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         String prefix = "lazuria-server/defaults/";

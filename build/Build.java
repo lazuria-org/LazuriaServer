@@ -23,10 +23,11 @@ public final class Build {
     static final String JAVA = Path.of(System.getProperty("java.home"), "bin", "java").toString();
 
     public static void main(String[] args) throws Exception {
+        boolean presets = args.length == 3 && args[0].equals("presets");
         boolean friends = args.length == 4 && args[0].equals("friends");
         boolean verify = args.length == 2 && args[0].equals("verify-loader");
-        if (!friends && !verify && !(args.length == 1 && List.of("check", "dist").contains(args[0]))) {
-            System.err.println("Usage: server check | dist | playtest | verify-loader LOADER_DIR | friends GAME_DIR BORON_JAR NEW_FOLDER");
+        if (!presets && !friends && !verify && !(args.length == 1 && List.of("check", "dist").contains(args[0]))) {
+            System.err.println("Usage: server check | dist | playtest | verify-loader LOADER_DIR | friends GAME_DIR BORON_JAR NEW_FOLDER | presets PACKS_REPO NEW_FOLDER");
             System.exit(2);
         }
         try (var in = Files.newInputStream(Path.of("prebuilt/loader.properties"))) {
@@ -64,8 +65,10 @@ public final class Build {
             if (!args[0].equals("check")) {
                 var pack = new ArrayList<>(List.of(JAVA, "src/tools/release/Profiles.java",
                         installer.toString(), work.toString(), DIST.toString()));
-                pack.addAll(Arrays.asList(args).subList(1, args.length));
+                if (friends) pack.addAll(Arrays.asList(args).subList(1, args.length));
                 run(pack);
+                if (presets) run(List.of(JAVA, "src/tools/release/Presets.java", installer.toString(),
+                        DIST.resolve("server.jar").toString(), work.toString(), args[1], args[2]));
             }
         } finally {
             try (var files = Files.walk(work)) {

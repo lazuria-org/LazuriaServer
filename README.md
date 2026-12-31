@@ -6,8 +6,8 @@ A dedicated host for Minecraft Beta 1.7.3 with chunk claims, homes and player ro
 
 ## Start a server
 
-1. Download [server.jar](https://github.com/lazuria-org/LazuriaServer/releases/download/v0.1.0-preview.1/server.jar)
-   from the [experimental release](https://github.com/lazuria-org/LazuriaServer/releases/tag/v0.1.0-preview.1).
+1. Download [server.jar](https://github.com/lazuria-org/LazuriaServer/releases/download/v0.1.0-preview.2/server.jar)
+   from the [experimental release](https://github.com/lazuria-org/LazuriaServer/releases/tag/v0.1.0-preview.2).
    Use Java 21 and a new directory. Keep existing saves separate.
 2. Open a terminal in that directory and run `java -jar server.jar`. Wait for Done.
 3. Join `127.0.0.1:25565` with a stock Beta 1.7.3 client. Use `/register password password` once
@@ -30,6 +30,16 @@ opts into automatic VPN selection. Only use a trusted encrypted network. Read th
 before changing network settings. The retired Beta verifier is disabled. Local accounts protect
 names but cannot verify game ownership. Only allow players with a paid, genuine copy of Java Edition.
 See the [Minecraft EULA](https://www.minecraft.net/eula) and [usage guidelines](https://www.minecraft.net/usage-guidelines).
+
+## Play with mods
+
+Start with the same server.jar. Run `java -jar server.jar init` to prepare a fresh folder
+without starting a world. Put ordinary archives in `mods/` and ordered overlays in
+`jarmods/` with a root `jarmods.list`. The three bundled plugins stay in `plugins/`.
+With the new defaults the host requires a matching Loader client when content mods are present.
+
+Run `modlist` or `exportpack` in the local console. Read the [pack guide](docs/packs.md)
+before adding mods, upgrading Preview 1 or sharing a private Prism instance.
 
 ## Build from source
 

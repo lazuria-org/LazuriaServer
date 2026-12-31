@@ -17,6 +17,14 @@ public final class FirstStart implements HostStarter.Profile {
             "plugins/claims/settings.properties", "permissions.properties", "auth/reserved.txt"};
 
     @Override
+    public boolean tools() { return true; }
+
+    @Override
+    public boolean command(String[] args) throws IOException {
+        return PackCommands.run(this, args);
+    }
+
+    @Override
     public void prepare(Path dir) throws IOException {
         if (exists(dir.resolve(MARKER))) {
             for (String name : REQUIRED) {
@@ -24,6 +32,7 @@ public final class FirstStart implements HostStarter.Profile {
                     throw new IOException("Missing " + name + ". Restore the server from a backup before starting.");
                 }
             }
+            folders(dir);
             return;
         }
 
@@ -34,6 +43,7 @@ public final class FirstStart implements HostStarter.Profile {
                 throw new IOException("Found " + name + ". Start this preview in a new folder. Existing files were left alone.");
             }
         }
+        folders(dir);
         Files.createDirectory(dir.resolve("auth"));
         Files.createDirectory(dir.resolve("plugins"));
         Files.createDirectory(dir.resolve("plugins/permissions"));
@@ -43,6 +53,15 @@ public final class FirstStart implements HostStarter.Profile {
         Files.write(dir.resolve(MARKER), Arrays.asList("LazuriaServer 1"), StandardOpenOption.CREATE_NEW);
         System.out.println("Lazuria Server created the account store and installed Claims, Essentials and Permissions.");
         System.out.println("Use stop before editing server.properties. Keep this folder and its backups private.");
+    }
+
+    private static void folders(Path dir) throws IOException {
+        for (String name : Arrays.asList("mods", "jarmods")) {
+            Path path = dir.resolve(name);
+            if (!exists(path)) Files.createDirectory(path);
+            if (!Files.isDirectory(path)) throw new IOException("Expected directory " + path);
+        }
+        ModCatalog.order(dir);
     }
 
     private static boolean exists(Path path) throws IOException {
